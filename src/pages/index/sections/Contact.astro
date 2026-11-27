@@ -1,8 +1,8 @@
 <section id="contact" class="btn-secondary">
                 <h2 class="section-title">Contact</h2>
                 <div class="flex flex-col gap-10"> 
-                    <form class="contact-form flex flex-col gap-4">
-                        <div class="flex flex-col gap-1 text-left">
+                    <form class="contact-form flex flex-col gap-4 " action="/api/contact" method="POST">
+                        <div class="flex flex-col gap-1 text-left" >
                             <label for="contact-name" class="font-semibold">Name</label>
                             <input
                                 id="contact-name"
@@ -37,8 +37,31 @@
                                 class="resize-y rounded-xl border border-white/40 bg-white/20 px-4 py-3 text-dark-main outline-none placeholder:text-dark-main/60 focus:border-accent focus:ring-2 focus:ring-accent/60 dark:text-white dark:placeholder:text-white/60"
                             ></textarea>
                         </div>
-
-                        <button type="submit" class="btn-primary self-start">Send message</button>
+                        <div class="honeypot" aria-hidden="true">
+                            <label for="website">leave this field</label>
+                              <input
+                            id="website"
+                            name="website"
+                            type="text"
+                            tabindex="-1"
+                            autocomplete="off"
+                            />
+                        </div>
+                        <button type="submit" class="btn-primary self-start">
+                            Submit
+                        </button>
                     </form>
                 </div>
             </section>
+
+            <style>
+                .honeypot {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+            </style>
+                
